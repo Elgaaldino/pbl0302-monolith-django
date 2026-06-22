@@ -1,0 +1,102 @@
+{% include 'header.html' %}
+
+<body>
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <h1>{{ appType }} | Car Project</h1>
+
+            <h3>
+
+                <a href="{% url 'createcar' %}">Create</a> /
+
+                <a href="{% url 'readcar' %}">Read</a> /
+
+                <a href="{% url 'updatecar' %}">Update</a> /
+
+                <a href="{% url 'deletecar' %}">Delete</a> /
+
+                <a href="{% url 'searchcar' %}">Search</a> /
+
+                <a href="{% url 'help' %}">Help</a>
+
+            </h3>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <h4>Create Car Data</h4>
+
+            <form action="{% url 'createcarsave' %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Name</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="carName">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Brand</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="carBrand">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Model</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="carModel">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Price</label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="carPrice">
+
+                </div>
+
+                <br>
+
+                <button class="btn btn-primary"
+                        type="submit">
+
+                    Submit
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
